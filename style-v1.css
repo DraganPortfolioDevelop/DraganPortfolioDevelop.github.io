@@ -492,6 +492,10 @@ nav ul .text img {
   animation-delay: 3s;
 }
 
+.cta-location {
+    margin-top: 25px;
+}
+
 /* Scroll Indicator */
 .scroll-indicator {
   position: absolute;
