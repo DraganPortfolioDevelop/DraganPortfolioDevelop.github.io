@@ -1611,6 +1611,54 @@ nav ul .text img {
   }
 }
 
+/* Strelice za navigaciju na desktopu */
+.gallery-slider-wrapper {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.gallery-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+
+  width: 44px;
+  height: 44px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+
+  background: rgba(249, 245, 246, 0.92);
+  color: var(--cosmic);
+  font-size: 16px;
+
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.gallery-nav:hover {
+  background: var(--chantilly);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.gallery-nav-prev { left: 8px; }
+.gallery-nav-next { right: 8px; }
+
+/* Sakrij strelice na mobilnom (tamo je swipe) */
+@media (max-width: 768px) {
+  .gallery-nav {
+    display: none;
+  }
+}
+
 /* reviews section */
 
 /* Sekcija */
