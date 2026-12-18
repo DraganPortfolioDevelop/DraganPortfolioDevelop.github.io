@@ -1299,8 +1299,8 @@ nav ul .text img {
   transition: transform .35s ease,
               box-shadow .35s ease;
 
-  /* Desktop: 3 kartice vidljive */
-  flex: 0 0 calc((100% - 2 * 1.2rem) / 3);
+  /* Desktop: 4 kartice vidljive */
+  flex: 0 0 calc((100% - 3 * 1.2rem) / 4);
   scroll-snap-align: center;
 }
 
@@ -1426,20 +1426,20 @@ nav ul .text img {
 }
 
 /* =====================================
-   DESKTOP — 3 kartice vidljive
+   RESPONSIVE — broj kartica po ekranu
 ===================================== */
 
-/* Veliki desktop: 3 kartice */
+/* Veliki desktop: 4 kartice */
 @media (min-width: 1025px) {
   .gallery-item {
-    flex: 0 0 calc((100% - 2 * 1.2rem) / 3);
+    flex: 0 0 calc((100% - 3 * 1.2rem) / 4);
   }
 }
 
-/* Srednji desktop / tablet landscape: 2 kartice */
+/* Srednji desktop / tablet landscape: 3 kartice */
 @media (max-width: 1024px) and (min-width: 769px) {
   .gallery-item {
-    flex: 0 0 calc((100% - 1.2rem) / 2);
+    flex: 0 0 calc((100% - 2 * 1.2rem) / 3);
   }
 }
 
@@ -1451,7 +1451,7 @@ nav ul .text img {
   }
 
   .gallery-item {
-    flex: 0 0 70%;
+    flex: 0 0 calc((100% - 12px) / 2);
   }
 
   .play-circle {
@@ -1499,6 +1499,57 @@ nav ul .text img {
 .gallery-footer {
   text-align: center;
   padding: 1.5rem 0;
+}
+
+/* =====================================
+   NAVIGACIJA — strelice za slider
+===================================== */
+
+.gallery-slider-wrapper {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.gallery-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+
+  width: 44px;
+  height: 44px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+
+  background: rgba(249, 245, 246, 0.92);
+  color: var(--cosmic);
+  font-size: 16px;
+
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.gallery-nav:hover {
+  background: var(--chantilly);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.gallery-nav-prev { left: 8px; }
+.gallery-nav-next { right: 8px; }
+
+/* Sakrij strelice na mobilnom (tamo je swipe) */
+@media (max-width: 768px) {
+  .gallery-nav {
+    display: none;
+  }
 }
 
 /* Hover Effects (Desktop only) */
