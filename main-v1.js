@@ -111,13 +111,13 @@ $(document).ready(function() {
   $('.brands-scroller').attr('data-animated', 'true');
 });
 
-// Text animation service video
+// Video La Folie - ciklus se ponavlja — video → tekst → pauza 3s → video → ...
 $(document).ready(function () {
   const $typingElement = $('#typingElement');
   const $videoContainer = $('#videoContainer');
   const $video = $('#serviceVideo');
 
-  // Sve linije teksta — ispisuju se odjednom, jedna ispod druge
+  // Linije teksta — ispisuju se odjednom, jedna ispod druge
   const lines = [
     'Marka Oreškovića 9, Beograd',
     'Zakažite termin',
@@ -126,14 +126,11 @@ $(document).ready(function () {
     'Salon La Folie'
   ];
 
-  let animationStarted = false;
   let videoPlayed = false;
+  let cycleTimeout = null;
 
   // Prikaži ceo tekst odjednom
   function showText() {
-    if (animationStarted) return;
-    animationStarted = true;
-
     $videoContainer.addClass('video-ended');
 
     // Ispiši sve linije odjednom, jednu ispod druge
@@ -142,12 +139,23 @@ $(document).ready(function () {
     );
   }
 
-  // Reset animacije (ako želite da se ponovo pokrene)
-  function resetAnimation() {
-    animationStarted = false;
-    videoPlayed = false;
-    $typingElement.empty();
+  // Sakrij tekst i vrati video na početak
+  function resetAndReplay() {
+    // Ukloni klasu — CSS će sakriti tekst
     $videoContainer.removeClass('video-ended');
+
+    // Sačekaj da se CSS tranzicija završi (0.8s) pre nego što resetujemo video
+    setTimeout(() => {
+      $typingElement.empty();
+      $video[0].currentTime = 0;
+      $video[0].play().then(() => {
+        console.log('Video restarted');
+      }).catch((error) => {
+        console.log('Video restart failed:', error);
+        // Ako video ne može da se pusti, ponovo prikaži tekst
+        showText();
+      });
+    }, 900);
   }
 
   // Pusti video kada je element u vidokrugu
@@ -169,10 +177,15 @@ $(document).ready(function () {
     }
   }
 
-  // Kada video završi — prikaži tekst
+  // Kada video završi — prikaži tekst, pa posle 3s ponovo pokreni video
   $video.on('ended', function () {
     console.log('Video ended - showing text');
     showText();
+
+    // Pauza 3 sekunde, zatim reset i ponovo pokretanje videa
+    cycleTimeout = setTimeout(() => {
+      resetAndReplay();
+    }, 3000);
   });
 
   // Ako video baci grešku — prikaži tekst odmah
@@ -187,6 +200,9 @@ $(document).ready(function () {
   // Ako je video već završio (učitano brzo)
   if ($video[0].readyState >= 3 && $video[0].ended) {
     showText();
+    cycleTimeout = setTimeout(() => {
+      resetAndReplay();
+    }, 3000);
   }
 
   // Scroll event
@@ -197,10 +213,13 @@ $(document).ready(function () {
 
   // Fallback: ako video ne triggeruje ended u 10s, prikaži tekst
   setTimeout(function () {
-    if (!animationStarted) {
+    if (!$videoContainer.hasClass('video-ended') && !videoPlayed) {
       console.log('Fallback triggered - showing text');
       $video[0].pause();
       showText();
+      cycleTimeout = setTimeout(() => {
+        resetAndReplay();
+      }, 3000);
     }
   }, 10000);
 });
