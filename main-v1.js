@@ -262,13 +262,13 @@ $(document).ready(function() {
 
 // Galerija - pokretanje i zaustavljanje videa
 function playGalleryVideo(button) {
-
   const currentItem = button.closest('.gallery-item');
   const currentVideo = currentItem.querySelector('.gallery-video');
 
+  if (!currentVideo) return;
+
   // Zaustavi sve druge galerijske videe
   document.querySelectorAll('.gallery-item').forEach(item => {
-
     const video = item.querySelector('.gallery-video');
 
     if (video && video !== currentVideo) {
@@ -276,29 +276,29 @@ function playGalleryVideo(button) {
       video.currentTime = 0;
       item.classList.remove('is-playing');
     }
-
   });
 
   // Prikaži trenutni video
   currentItem.classList.add('is-playing');
 
   // Pokreni reprodukciju
-  currentVideo.play().catch(() => {
-    currentItem.classList.remove('is-playing');
-  });
+  const playPromise = currentVideo.play();
+
+  if (playPromise !== undefined) {
+    playPromise.catch(() => {
+      // Ako reprodukcija ne uspe, vrati fotografiju
+      currentItem.classList.remove('is-playing');
+    });
+  }
 }
 
 // Kada se video završi, vrati fotografiju
 document.querySelectorAll('.gallery-video').forEach(video => {
-
-  video.addEventListener('ended', function() {
+  video.addEventListener('ended', function () {
     this.pause();
     this.currentTime = 0;
-
-    this.closest('.gallery-item')
-        .classList.remove('is-playing');
+    this.closest('.gallery-item').classList.remove('is-playing');
   });
-
 });
 
 // ------------------ Pick up from Instagram top 6 posts for gallery
