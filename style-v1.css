@@ -1017,18 +1017,18 @@ nav ul .text img {
   text-align: center;
   padding: 20px;
   width: 100%;
-  /* Remove the transform transition that was moving text off-screen */
 }
 
+/* NASLOV — iznad svega */
 .main-text {
   font-size: 36px;
   font-weight: bold;
   color: #6d466b;
-  margin-bottom: 15px;
+  margin-bottom: 25px;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
   opacity: 0;
   transform: translateY(20px);
-  transition: all 0.8s ease 0.5s;
+  transition: all 0.8s ease 0.3s;
 }
 
 .video-container.video-ended .main-text {
@@ -1036,14 +1036,15 @@ nav ul .text img {
   transform: translateY(0);
 }
 
+/* KONTEJNER ZA LINIJE */
 .typing-container {
-  height: 50px;
+  min-height: 50px;
   display: flex;
   justify-content: center;
   align-items: center;
   opacity: 0;
   transform: translateY(20px);
-  transition: all 0.8s ease 1s;
+  transition: all 0.8s ease 0.6s;
 }
 
 .video-container.video-ended .typing-container {
@@ -1051,44 +1052,83 @@ nav ul .text img {
   transform: translateY(0);
 }
 
+/* TEKST — linije jedna ispod druge */
 .typing-text {
-  font-size: 28px;
+  font-size: 22px;
   font-weight: 600;
   color: #85586F;
   position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
 }
 
+.typing-line {
+  line-height: 1.4;
+  color: #85586F;
+  font-size: 22px;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: lineFadeIn 0.5s ease forwards;
+}
+
+.typing-line:nth-child(1) { animation-delay: 0.1s; }
+.typing-line:nth-child(2) { animation-delay: 0.2s; }
+.typing-line:nth-child(3) { animation-delay: 0.3s; }
+.typing-line:nth-child(4) { animation-delay: 0.4s; }
+.typing-line:nth-child(5) { animation-delay: 0.5s; }
+
+@keyframes lineFadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Uklonjen blink cursor — nema više kucanja */
 .typing-text::after {
-  content: '|';
-  position: absolute;
-  right: -8px;
-  animation: blink 1s infinite;
+  display: none;
 }
 
-@keyframes blink {
-  0%, 50% { opacity: 1; }
-  51%, 100% { opacity: 0; }
-}
-
+/* MOBILNI */
 @media (max-width: 768px) {
   .main-text {
     font-size: 28px;
+    margin-bottom: 18px;
   }
-  
-  .typing-text {
-    font-size: 22px;
+
+  .typing-text,
+  .typing-line {
+    font-size: 18px;
   }
-  
+
+  .typing-container {
+    min-height: 40px;
+  }
+
   .video-container {
     height: 300px;
   }
 }
 
+/* Dodatno za male ekrane */
 @media (max-width: 600px) {
+  .main-text {
+    font-size: 24px;
+  }
+
+  .typing-text,
+  .typing-line {
+    font-size: 16px;
+  }
+
   .services .content .text p {
-    text-algin: left;
+    text-align: left;
   }
 }
+
 .services .content {
   margin-bottom: 5px;
 }
