@@ -1298,6 +1298,7 @@ nav ul .text img {
 } */
 
 /* Desktop Grid Layout */
+/* Desktop Grid Layout */
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -1318,11 +1319,11 @@ nav ul .text img {
               box-shadow 0.35s ease;
 }
 
-/* MEDIA CONTAINER */
+/* MEDIA CONTAINER — blago povećana visina (4:5 umesto 1:1) */
 .gallery-media {
   position: relative;
   width: 100%;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
   background: var(--amour);
 }
@@ -1372,7 +1373,8 @@ nav ul .text img {
   letter-spacing: 0.5px;
 
   transition: background 0.3s ease,
-              color 0.3s ease;
+              color 0.3s ease,
+              opacity 0.3s ease;
 }
 
 /* PLAY CIRCLE */
@@ -1437,9 +1439,11 @@ nav ul .text img {
   display: block;
 }
 
-/* Sakrij dugme dok je video aktivan */
+/* Dugme čuva prostor u layout-u (ne skuplja karticu) */
 .gallery-item.is-playing .gallery-play {
-  display: none;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* ACCESSIBILITY */
