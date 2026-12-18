@@ -1298,6 +1298,7 @@ nav ul .text img {
 } */
 
 /* Desktop Grid Layout */
+/* Desktop Grid Layout */
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -1308,7 +1309,6 @@ nav ul .text img {
 }
 
 /* GALLERY CARD */
-
 .gallery-item {
   position: relative;
   overflow: hidden;
@@ -1320,7 +1320,6 @@ nav ul .text img {
 }
 
 /* MEDIA CONTAINER */
-
 .gallery-media {
   position: relative;
   width: 100%;
@@ -1330,7 +1329,6 @@ nav ul .text img {
 }
 
 /* IMAGE */
-
 .gallery-image {
   position: absolute;
   inset: 0;
@@ -1343,7 +1341,6 @@ nav ul .text img {
 }
 
 /* VIDEO */
-
 .gallery-video {
   position: absolute;
   inset: 0;
@@ -1351,74 +1348,68 @@ nav ul .text img {
   height: 100%;
   object-fit: cover;
   display: none;
-  background: var(--cosmic);
+  background: #000;
 }
 
-/* PLAY BUTTON */
-
+/* DUGME ISPOD SLIKE */
 .gallery-play {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 10px;
+
+  width: 100%;
+  padding: 12px 10px;
 
   border: none;
   cursor: pointer;
 
-  background: linear-gradient(
-    to top,
-    rgba(133, 88, 111, 0.48),
-    rgba(133, 88, 111, 0.05)
-  );
+  background: var(--lavender_blush);
+  color: var(--cosmic);
 
-  color: #fff;
-  transition: background 0.3s ease;
+  font-family: var(--common-font);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+
+  transition: background 0.3s ease,
+              color 0.3s ease;
 }
 
 /* PLAY CIRCLE */
-
 .play-circle {
-  width: 58px;
-  height: 58px;
+  width: 34px;
+  height: 34px;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
-  border: 1px solid rgba(255,255,255,0.85);
+  border: 1px solid rgba(133, 88, 111, 0.35);
   border-radius: 50%;
 
   background: rgba(248, 232, 238, 0.92);
   color: var(--cosmic);
 
-  font-size: 19px;
+  font-size: 13px;
 
-  box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 
   transition: transform 0.3s ease,
               background 0.3s ease;
 }
 
 /* PLAY LABEL */
-
 .play-label {
   font-family: var(--common-font);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 1px;
-  color: #fff;
-  text-shadow: 0 1px 5px rgba(0,0,0,0.35);
+  letter-spacing: 0.5px;
+  color: var(--cosmic);
 }
 
 /* DESKTOP HOVER */
-
 @media (hover: hover) and (pointer: fine) {
-
   .gallery-item:hover {
     transform: translateY(-5px);
     box-shadow: 0 12px 28px rgba(133, 88, 111, 0.20);
@@ -1428,24 +1419,18 @@ nav ul .text img {
     transform: scale(1.06);
   }
 
-  .gallery-item:hover .play-circle {
-    transform: scale(1.12);
+  .gallery-play:hover {
     background: var(--chantilly);
   }
 
-  .gallery-play:hover {
-    background: linear-gradient(
-      to top,
-      rgba(133, 88, 111, 0.65),
-      rgba(133, 88, 111, 0.12)
-    );
+  .gallery-play:hover .play-circle {
+    transform: scale(1.12);
+    background: var(--chantilly);
   }
 }
 
 /* PLAYING STATE */
-
-.gallery-item.is-playing .gallery-image,
-.gallery-item.is-playing .gallery-play {
+.gallery-item.is-playing .gallery-image {
   display: none;
 }
 
@@ -1453,15 +1438,18 @@ nav ul .text img {
   display: block;
 }
 
-/* ACCESSIBILITY */
+/* Sakrij dugme dok je video aktivan */
+.gallery-item.is-playing .gallery-play {
+  display: none;
+}
 
+/* ACCESSIBILITY */
 .gallery-play:focus-visible {
   outline: 3px solid var(--chantilly);
-  outline-offset: -5px;
+  outline-offset: -3px;
 }
 
 /* TABLET */
-
 @media (max-width: 768px) {
   .gallery-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1469,14 +1457,17 @@ nav ul .text img {
     padding: 1rem;
   }
 
-  .gallery-video-link {
-    padding: 11px 5px;
+  .gallery-play {
+    padding: 10px 6px;
+    font-size: 12px;
+  }
+
+  .play-label {
     font-size: 12px;
   }
 }
 
 /* MOBILE */
-
 @media (max-width: 480px) {
   .gallery-grid {
     gap: 10px;
@@ -1487,19 +1478,24 @@ nav ul .text img {
     border-radius: 6px;
   }
 
-  .gallery-video-link {
+  .gallery-play {
     font-size: 11px;
-    gap: 5px;
-    padding: 10px 4px;
+    gap: 6px;
+    padding: 9px 4px;
   }
 
-  .gallery-video-link i {
-    font-size: 15px;
+  .play-circle {
+    width: 28px;
+    height: 28px;
+    font-size: 11px;
+  }
+
+  .play-label {
+    font-size: 11px;
   }
 }
 
 /* GALLERY FOOTER */
-
 .gallery-footer {
   text-align: center;
   padding: 1.5rem 0;
