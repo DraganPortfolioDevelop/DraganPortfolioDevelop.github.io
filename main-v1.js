@@ -327,6 +327,30 @@ function scrollGallery(button, direction) {
   });
 }
 
+function updateNavVisibility() {
+  document.querySelectorAll('.gallery-slider-wrapper').forEach(wrapper => {
+    const grid = wrapper.querySelector('.gallery-grid');
+    const prev = wrapper.querySelector('.gallery-nav-prev');
+    const next = wrapper.querySelector('.gallery-nav-next');
+
+    if (!grid || !prev || !next) return;
+
+    const atStart = grid.scrollLeft <= 0;
+    const atEnd = grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 1;
+
+    prev.style.opacity = atStart ? '0.3' : '1';
+    prev.style.pointerEvents = atStart ? 'none' : 'auto';
+    next.style.opacity = atEnd ? '0.3' : '1';
+    next.style.pointerEvents = atEnd ? 'none' : 'auto';
+  });
+}
+
+document.querySelectorAll('.gallery-grid').forEach(grid => {
+  grid.addEventListener('scroll', updateNavVisibility);
+});
+
+updateNavVisibility();
+
 
 // ------------------ Pick up from Instagram top 6 posts for gallery
 // $(document).ready(function() {
