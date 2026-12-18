@@ -380,36 +380,41 @@
   <div class="gallery-grid">
     <div class="gallery-item">
       <!-- <img src="/image/G1.webp" alt="Salon service example 1" loading="lazy" class="gallery-image"> -->
-      <img
-        src="/image/G1.webp"
-        alt="Veganska nega + savršena boja"
-        class="gallery-image"
-        loading="lazy"
-      >
+      <div class="gallery-media">
+
+        <!-- Poster fotografija -->
+        <img
+          src="/image/G1.webp"
+          alt="Balayage transformacija kose"
+          class="gallery-image"
+          loading="lazy"
+        >
     
-      <button
-        class="gallery-video-link"
-        type="button"
-        onclick="document.getElementById('videoG1').showModal()"
-      >
-        <i class="fa fa-play-circle"></i>
-        Pogledaj transformaciju
-      </button>
-    
-      <dialog id="videoG1" class="gallery-modal">
-    
+        <!-- Dugme za pokretanje videa -->
         <button
-          class="modal-close"
-          onclick="this.closest('dialog').close()"
-          aria-label="Zatvori video"
-        >&times;</button>
+          class="gallery-play"
+          type="button"
+          aria-label="Pogledaj video transformacije"
+          onclick="playGalleryVideo(this)"
+        >
+          <span class="play-circle">
+            <i class="fa fa-play"></i>
+          </span>
+          <span class="play-label">Pogledaj transformaciju</span>
+        </button>
     
-        <video controls playsinline preload="none">
+        <!-- Video -->
+        <video
+          class="gallery-video"
+          controls
+          playsinline
+          preload="none"
+          poster="/image/G1.webp"
+        >
           <source src="/video/G1.mp4" type="video/mp4">
-          Vaš pregledač ne podržava video.
         </video>
     
-      </dialog>
+      </div>
     </div>
     <div class="gallery-item">
       <img src="/image/G2.webp" alt="Salon service example 2" loading="lazy" class="gallery-image">
