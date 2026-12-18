@@ -380,36 +380,41 @@
   <div class="gallery-grid">
     <div class="gallery-item">
       <!-- <img src="/image/G1.webp" alt="Salon service example 1" loading="lazy" class="gallery-image"> -->
-        <div class="gallery-media">
-          <!-- Poster fotografija -->
-          <img
-            src="/image/G1.webp"
-            alt="Balayage transformacija kose"
-            class="gallery-image"
-            loading="lazy"
+          <div class="gallery-media">
+            <!-- Poster fotografija -->
+            <img
+              src="/image/G1.webp"
+              alt="Balayage transformacija kose"
+              class="gallery-image"
+              loading="lazy"
+            >
+        
+            <!-- Video -->
+            <video
+              class="gallery-video"
+              controls
+              playsinline
+              preload="metadata"
+              poster="/image/G1.webp"
+            >
+              <source src="/video/G1.mp4" type="video/mp4">
+              Vaš pregledač ne podržava video.
+            </video>
+        
+          </div>
+        
+          <!-- Dugme ISPOD slike -->
+          <button
+            class="gallery-play"
+            type="button"
+            aria-label="Pogledaj video transformacije"
+            onclick="playGalleryVideo(this)"
           >
-      
-          <!-- Video (skriven dok se ne pokrene) -->
-          <video class="gallery-video" controls playsinline preload="none" poster="/image/G1.webp">
-            <source src="/video/G1.mp4" type="video/mp4">
-            <source src="/video/G1.webm" type="video/webm">
-            Vaš pregledač ne podržava video.
-          </video>
-      
-        </div>
-      
-        <!-- Dugme ISPOD slike -->
-        <button
-          class="gallery-play"
-          type="button"
-          aria-label="Pogledaj video transformacije"
-          onclick="playGalleryVideo(this)"
-        >
-          <span class="play-circle">
-            <i class="fa fa-play"></i>
-          </span>
-          <span class="play-label">Pogledaj transformaciju</span>
-        </button>
+            <span class="play-circle">
+              <i class="fa fa-play"></i>
+            </span>
+            <span class="play-label">Pogledaj transformaciju</span>
+          </button>
     </div>
     <div class="gallery-item">
       <img src="/image/G2.webp" alt="Salon service example 2" loading="lazy" class="gallery-image">
