@@ -1271,44 +1271,22 @@ nav ul .text img {
 }
 
 /* Desktop Grid Layout */
-/* .gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1rem;
-  padding: 1.5rem;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.gallery-item {
-  position: relative;
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-  aspect-ratio: 1 / 1;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.gallery-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.5s ease;
-} */
-
-/* Desktop Grid Layout */
-/* =====================================
-   SALON LA FOLIE - LUXURY GALLERY
-===================================== */
-
+/* Slider — važi za sve ekrane */
 .gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
   gap: 1.2rem;
   padding: 1.5rem;
   max-width: 1200px;
   margin: 0 auto;
+  scrollbar-width: none; /* Firefox */
+}
+
+.gallery-grid::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
 }
 
 /* GALLERY CARD */
@@ -1320,9 +1298,13 @@ nav ul .text img {
   box-shadow: 0 5px 18px rgba(133, 88, 111, 0.13);
   transition: transform .35s ease,
               box-shadow .35s ease;
+
+  /* Desktop: 3 kartice vidljive */
+  flex: 0 0 calc((100% - 2 * 1.2rem) / 3);
+  scroll-snap-align: center;
 }
 
-/* MEDIA — kvadrat (možete promeniti u 4 / 5 ako želite manje isecanja videa) */
+/* MEDIA — 4:5 */
 .gallery-media {
   position: relative;
   width: 100%;
@@ -1443,12 +1425,33 @@ nav ul .text img {
   outline-offset: -5px;
 }
 
-/* TABLET */
+/* =====================================
+   DESKTOP — 3 kartice vidljive
+===================================== */
+
+/* Veliki desktop: 3 kartice */
+@media (min-width: 1025px) {
+  .gallery-item {
+    flex: 0 0 calc((100% - 2 * 1.2rem) / 4);
+  }
+}
+
+/* Srednji desktop / tablet landscape: 2 kartice */
+@media (max-width: 1024px) and (min-width: 769px) {
+  .gallery-item {
+    flex: 0 0 calc((100% - 1.2rem) / 2);
+  }
+}
+
+/* Tablet: 2 kartice */
 @media (max-width: 768px) {
   .gallery-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
     padding: 1rem;
+  }
+
+  .gallery-item {
+    flex: 0 0 70%;
   }
 
   .play-circle {
@@ -1458,14 +1461,19 @@ nav ul .text img {
   }
 }
 
-/* MOBILE */
+/* Mobilni: 1 kartica (85% širine) */
 @media (max-width: 480px) {
   .gallery-grid {
-    gap: 10px;
+    gap: 0;
     padding: 10px;
   }
 
-  .gallery-item,
+  .gallery-item {
+    flex: 0 0 85%;
+    margin: 0 0.5rem;
+    border-radius: 7px;
+  }
+
   .gallery-media,
   .gallery-play {
     border-radius: 7px;
