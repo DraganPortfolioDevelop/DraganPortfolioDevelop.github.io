@@ -317,7 +317,9 @@ function scrollGallery(button, direction) {
 
   if (!item) return;
 
-  const itemWidth = item.offsetWidth + parseFloat(getComputedStyle(grid).gap || 0);
+  const gridStyle = getComputedStyle(grid);
+  const gap = parseFloat(gridStyle.gap) || 0;
+  const itemWidth = item.offsetWidth + gap;
 
   grid.scrollBy({
     left: direction * itemWidth,
