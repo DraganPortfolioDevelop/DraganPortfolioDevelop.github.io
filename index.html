@@ -380,17 +380,30 @@
   <div class="gallery-grid">
     <div class="gallery-item">
       <!-- <img src="/image/G1.webp" alt="Salon service example 1" loading="lazy" class="gallery-image"> -->
-      <div class="gallery-media">
-
-        <!-- Poster fotografija -->
-        <img
-          src="/image/G1.webp"
-          alt="Balayage transformacija kose"
-          class="gallery-image"
-          loading="lazy"
-        >
-    
-        <!-- Dugme za pokretanje videa -->
+        <div class="gallery-media">
+          <!-- Poster fotografija -->
+          <img
+            src="/image/G1.webp"
+            alt="Balayage transformacija kose"
+            class="gallery-image"
+            loading="lazy"
+          >
+      
+          <!-- Video (skriven dok se ne pokrene) -->
+          <video
+            class="gallery-video"
+            controls
+            playsinline
+            preload="none"
+            poster="/image/G1.webp"
+          >
+            <source src="/video/G1.mp4" type="video/mp4">
+            Vaš pregledač ne podržava video.
+          </video>
+      
+        </div>
+      
+        <!-- Dugme ISPOD slike -->
         <button
           class="gallery-play"
           type="button"
@@ -402,17 +415,6 @@
           </span>
           <span class="play-label">Pogledaj transformaciju</span>
         </button>
-    
-        <!-- Video -->
-        <video
-          class="gallery-video"
-          controls
-          playsinline
-          preload="none"
-          poster="/image/G1.webp"
-        >
-          <source src="/video/G1.mp4" type="video/mp4">
-        </video>
     
       </div>
     </div>
