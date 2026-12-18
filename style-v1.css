@@ -1326,7 +1326,7 @@ nav ul .text img {
 .gallery-media {
   position: relative;
   width: 100%;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
   border-radius: 9px;
   background: var(--amour);
