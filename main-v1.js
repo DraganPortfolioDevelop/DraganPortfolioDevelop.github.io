@@ -309,6 +309,23 @@ document.querySelectorAll('.gallery-video').forEach(video => {
   });
 });
 
+// Strelice za navigaciju na desktopu
+function scrollGallery(button, direction) {
+  const wrapper = button.closest('.gallery-slider-wrapper');
+  const grid = wrapper.querySelector('.gallery-grid');
+  const item = grid.querySelector('.gallery-item');
+
+  if (!item) return;
+
+  const itemWidth = item.offsetWidth + parseFloat(getComputedStyle(grid).gap || 0);
+
+  grid.scrollBy({
+    left: direction * itemWidth,
+    behavior: 'smooth'
+  });
+}
+
+
 // ------------------ Pick up from Instagram top 6 posts for gallery
 // $(document).ready(function() {
 //   var profileId = "your-instagram-profile-id";
