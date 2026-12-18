@@ -1364,10 +1364,11 @@ nav ul .text img {
 
 /* DESKTOP HOVER */
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
+
   .gallery-item:hover {
     transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.13);
+    box-shadow: 0 12px 28px rgba(133, 88, 111, 0.20);
   }
 
   .gallery-item:hover .gallery-image {
@@ -1375,7 +1376,7 @@ nav ul .text img {
   }
 
   .gallery-video-link:hover {
-    background: #BD081C;
+    background: var(--cosmic);
     color: #fff;
   }
 
@@ -1383,6 +1384,19 @@ nav ul .text img {
     color: #fff;
     transform: scale(1.15);
   }
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+.gallery-video-link:focus-visible {
+  outline: 3px solid var(--chantilly);
+  outline-offset: -3px;
+  background: var(--cosmic);
+  color: #fff;
+}
+
+.gallery-video-link:focus-visible i {
+  color: #fff;
 }
 
 /* TABLET */
