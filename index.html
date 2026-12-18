@@ -589,18 +589,30 @@
   </div>
 
   <div class="gallery-slider-wrapper">
-  <button class="gallery-nav gallery-nav-prev" aria-label="Prethodna" onclick="scrollGallery(this, -1)">
-    <i class="fa fa-chevron-left"></i>
-  </button>
-
-  <div class="gallery-grid">
-    <!-- kartice -->
+    <button class="gallery-nav gallery-nav-prev" aria-label="Prethodna" onclick="scrollGallery(this, -1)">
+      <i class="fa fa-chevron-left"></i>
+    </button>
+  
+    <div class="gallery-grid">
+      <!-- ponovite .gallery-item za svaku karticu -->
+      <div class="gallery-item">
+        <div class="gallery-media">
+          <img src="/image/G1.webp" class="gallery-image" alt="Balayage transformacija" loading="lazy">
+          <button class="gallery-play" type="button" onclick="playGalleryVideo(this)" aria-label="Pokreni video">
+            <span class="play-circle"><i class="fa fa-play"></i></span>
+          </button>
+          <video class="gallery-video" controls playsinline preload="metadata" poster="/image/G1.webp">
+            <source src="/video/G1.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+      <!-- ... ostale kartice ... -->
+    </div>
+  
+    <button class="gallery-nav gallery-nav-next" aria-label="Sledeća" onclick="scrollGallery(this, 1)">
+      <i class="fa fa-chevron-right"></i>
+    </button>
   </div>
-
-  <button class="gallery-nav gallery-nav-next" aria-label="Sledeća" onclick="scrollGallery(this, 1)">
-    <i class="fa fa-chevron-right"></i>
-  </button>
-</div>
   
   <div class="gallery-footer">
     <a href="https://www.instagram.com/salonlafolie/" target="_blank" rel="noopener noreferrer" class="instagram-cta">
