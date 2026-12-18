@@ -111,154 +111,246 @@ $(document).ready(function() {
   $('.brands-scroller').attr('data-animated', 'true');
 });
 
-// Text animation service
-$(document).ready(function() {
-    const $typingElement = $('#typingElement');
-    const $videoContainer = $('#videoContainer');
-    const $video = $('#serviceVideo');
-    
-    const words = ['Marka Oreškovića 9, Beograd', 'Zakažite termin', 'Telefon: +381 64 9329522', 'Lepota počinje frizurom, a završava osmehom!', 'Salon La Folie'];
-    let wordIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
-    let typingSpeed = 100;
-    let typingTimeout;
-    let animationStarted = false;
-    let videoPlayed = false;
-    let typingCompleted = false;
+// Text animation service video
+$(document).ready(function () {
+  const $typingElement = $('#typingElement');
+  const $videoContainer = $('#videoContainer');
+  const $video = $('#serviceVideo');
 
-    // Function to handle the typing animation
-    function type() {
-        const currentWord = words[wordIndex];
-        
-        if (isDeleting) {
-            // Deleting characters
-            $typingElement.text(currentWord.substring(0, charIndex - 1));
-            charIndex--;
-            typingSpeed = 50; // Faster when deleting
-        } else {
-            // Typing characters
-            $typingElement.text(currentWord.substring(0, charIndex + 1));
-            charIndex++;
-            typingSpeed = 100; // Normal speed when typing
-        }
-        
-        // Check if word is complete
-        if (!isDeleting && charIndex === currentWord.length) {
-            // Pause at the end of the word
-            typingSpeed = 1500;
-            isDeleting = true;
-        } else if (isDeleting && charIndex === 0) {
-            // Move to the next word
-            isDeleting = false;
-            wordIndex = (wordIndex + 1) % words.length;
-            typingSpeed = 500; // Pause before starting next word
-            
-            // Check if we've completed one full cycle through all words
-            if (wordIndex === 0) {
-                typingCompleted = true;
-                restartVideo();
-                return; // Stop the typing animation
-            }
-        }
-        
-        typingTimeout = setTimeout(type, typingSpeed);
+  // Sve linije teksta — ispisuju se odjednom, jedna ispod druge
+  const lines = [
+    'Marka Oreškovića 9, Beograd',
+    'Zakažite termin',
+    'Telefon: +381 64 9329522',
+    'Lepota počinje frizurom, a završava osmehom!',
+    'Salon La Folie'
+  ];
+
+  let animationStarted = false;
+  let videoPlayed = false;
+
+  // Prikaži ceo tekst odjednom
+  function showText() {
+    if (animationStarted) return;
+    animationStarted = true;
+
+    $videoContainer.addClass('video-ended');
+
+    // Ispiši sve linije odjednom, jednu ispod druge
+    $typingElement.html(
+      lines.map(line => `<div class="typing-line">${line}</div>`).join('')
+    );
+  }
+
+  // Reset animacije (ako želite da se ponovo pokrene)
+  function resetAnimation() {
+    animationStarted = false;
+    videoPlayed = false;
+    $typingElement.empty();
+    $videoContainer.removeClass('video-ended');
+  }
+
+  // Pusti video kada je element u vidokrugu
+  function playVideoWhenVisible() {
+    if (videoPlayed) return;
+
+    const element = $videoContainer[0];
+    const rect = element.getBoundingClientRect();
+    const windowHeight = window.innerHeight || document.documentElement.clientHeight;
+
+    if (rect.top <= windowHeight * 0.8 && rect.bottom >= 0) {
+      $video[0].play().then(() => {
+        console.log('Video started playing');
+        videoPlayed = true;
+      }).catch((error) => {
+        console.log('Video play failed, showing text directly:', error);
+        showText();
+      });
     }
+  }
 
-    // Function to restart the video
-    function restartVideo() {
-        console.log('Typing animation completed - restarting video');
-        $videoContainer.removeClass('video-ended');
-        $video[0].currentTime = 0;
-        $video[0].play().then(() => {
-            console.log('Video restarted');
-            // Reset animation flags for next cycle
-            animationStarted = false;
-            typingCompleted = false;
-            videoPlayed = true;
-        }).catch((error) => {
-            console.log('Video restart failed:', error);
-            // If video restart fails, restart the typing animation after a delay
-            setTimeout(() => {
-                animationStarted = false;
-                typingCompleted = false;
-                startAnimation();
-            }, 2000);
-        });
+  // Kada video završi — prikaži tekst
+  $video.on('ended', function () {
+    console.log('Video ended - showing text');
+    showText();
+  });
+
+  // Ako video baci grešku — prikaži tekst odmah
+  $video.on('error', function () {
+    console.log('Video error - showing text directly');
+    showText();
+  });
+
+  // Osiguraj da video ne loopuje
+  $video.attr('loop', false);
+
+  // Ako je video već završio (učitano brzo)
+  if ($video[0].readyState >= 3 && $video[0].ended) {
+    showText();
+  }
+
+  // Scroll event
+  $(window).on('scroll', playVideoWhenVisible);
+
+  // Provera na učitavanju
+  playVideoWhenVisible();
+
+  // Fallback: ako video ne triggeruje ended u 10s, prikaži tekst
+  setTimeout(function () {
+    if (!animationStarted) {
+      console.log('Fallback triggered - showing text');
+      $video[0].pause();
+      showText();
     }
-
-    // Function to start the animation
-    function startAnimation() {
-        if (animationStarted) return; // Prevent multiple starts
-        animationStarted = true;
-        
-        $videoContainer.addClass('video-ended');
-        // Start typing animation after a short delay
-        setTimeout(() => {
-            type();
-        }, 800);
-    }
-
-    // Function to play video when element is in viewport
-    function playVideoWhenVisible() {
-        if (videoPlayed && !typingCompleted) return;
-        
-        const element = $videoContainer[0];
-        const rect = element.getBoundingClientRect();
-        const windowHeight = window.innerHeight || document.documentElement.clientHeight;
-        
-        // Check if element is in viewport (with some offset)
-        if (rect.top <= windowHeight * 0.8 && rect.bottom >= 0) {
-            $video[0].play().then(() => {
-                console.log('Video started playing');
-                videoPlayed = true;
-            }).catch((error) => {
-                console.log('Video play failed, starting animation directly:', error);
-                startAnimation();
-            });
-        }
-    }
-
-    // Video ended event
-    $video.on('ended', function() {
-        console.log('Video ended - starting animation');
-        // Start the text animation
-        startAnimation();
-    });
-    
-    // Video error event
-    $video.on('error', function() {
-        console.log('Video error - starting animation directly');
-        startAnimation();
-    });
-    
-    // Ensure video only plays once and doesn't loop automatically
-    $video.attr('loop', false);
-    // $video.attr('autoplay', false); // Remove autoplay, we'll control it manually
-
-    // Check if video is already ended (in case it loaded quickly)
-    if ($video[0].readyState >= 3) {
-        if ($video[0].ended) {
-            console.log('Video already ended');
-            startAnimation();
-        }
-    }
-
-    // Scroll event to trigger video play when element is visible
-    $(window).on('scroll', playVideoWhenVisible);
-    
-    // Also check on page load
-    playVideoWhenVisible();
-
-    // Fallback: if video doesn't trigger ended event, start animation after reasonable time
-    setTimeout(function() {
-        if (!$videoContainer.hasClass('video-ended') && !animationStarted) {
-            console.log('Fallback triggered - starting animation');
-            $video[0].pause();
-            startAnimation();
-        }
-    }, 10000); // 10 second fallback
+  }, 10000);
 });
+// $(document).ready(function() {
+//     const $typingElement = $('#typingElement');
+//     const $videoContainer = $('#videoContainer');
+//     const $video = $('#serviceVideo');
+    
+//     const words = ['Marka Oreškovića 9, Beograd', 'Zakažite termin', 'Telefon: +381 64 9329522', 'Lepota počinje frizurom, a završava osmehom!', 'Salon La Folie'];
+//     let wordIndex = 0;
+//     let charIndex = 0;
+//     let isDeleting = false;
+//     let typingSpeed = 100;
+//     let typingTimeout;
+//     let animationStarted = false;
+//     let videoPlayed = false;
+//     let typingCompleted = false;
+
+//     // Function to handle the typing animation
+//     function type() {
+//         const currentWord = words[wordIndex];
+        
+//         if (isDeleting) {
+//             // Deleting characters
+//             $typingElement.text(currentWord.substring(0, charIndex - 1));
+//             charIndex--;
+//             typingSpeed = 50; // Faster when deleting
+//         } else {
+//             // Typing characters
+//             $typingElement.text(currentWord.substring(0, charIndex + 1));
+//             charIndex++;
+//             typingSpeed = 100; // Normal speed when typing
+//         }
+        
+//         // Check if word is complete
+//         if (!isDeleting && charIndex === currentWord.length) {
+//             // Pause at the end of the word
+//             typingSpeed = 1500;
+//             isDeleting = true;
+//         } else if (isDeleting && charIndex === 0) {
+//             // Move to the next word
+//             isDeleting = false;
+//             wordIndex = (wordIndex + 1) % words.length;
+//             typingSpeed = 500; // Pause before starting next word
+            
+//             // Check if we've completed one full cycle through all words
+//             if (wordIndex === 0) {
+//                 typingCompleted = true;
+//                 restartVideo();
+//                 return; // Stop the typing animation
+//             }
+//         }
+        
+//         typingTimeout = setTimeout(type, typingSpeed);
+//     }
+
+//     // Function to restart the video
+//     function restartVideo() {
+//         console.log('Typing animation completed - restarting video');
+//         $videoContainer.removeClass('video-ended');
+//         $video[0].currentTime = 0;
+//         $video[0].play().then(() => {
+//             console.log('Video restarted');
+//             // Reset animation flags for next cycle
+//             animationStarted = false;
+//             typingCompleted = false;
+//             videoPlayed = true;
+//         }).catch((error) => {
+//             console.log('Video restart failed:', error);
+//             // If video restart fails, restart the typing animation after a delay
+//             setTimeout(() => {
+//                 animationStarted = false;
+//                 typingCompleted = false;
+//                 startAnimation();
+//             }, 2000);
+//         });
+//     }
+
+//     // Function to start the animation
+//     function startAnimation() {
+//         if (animationStarted) return; // Prevent multiple starts
+//         animationStarted = true;
+        
+//         $videoContainer.addClass('video-ended');
+//         // Start typing animation after a short delay
+//         setTimeout(() => {
+//             type();
+//         }, 800);
+//     }
+
+//     // Function to play video when element is in viewport
+//     function playVideoWhenVisible() {
+//         if (videoPlayed && !typingCompleted) return;
+        
+//         const element = $videoContainer[0];
+//         const rect = element.getBoundingClientRect();
+//         const windowHeight = window.innerHeight || document.documentElement.clientHeight;
+        
+//         // Check if element is in viewport (with some offset)
+//         if (rect.top <= windowHeight * 0.8 && rect.bottom >= 0) {
+//             $video[0].play().then(() => {
+//                 console.log('Video started playing');
+//                 videoPlayed = true;
+//             }).catch((error) => {
+//                 console.log('Video play failed, starting animation directly:', error);
+//                 startAnimation();
+//             });
+//         }
+//     }
+
+//     // Video ended event
+//     $video.on('ended', function() {
+//         console.log('Video ended - starting animation');
+//         // Start the text animation
+//         startAnimation();
+//     });
+    
+//     // Video error event
+//     $video.on('error', function() {
+//         console.log('Video error - starting animation directly');
+//         startAnimation();
+//     });
+    
+//     // Ensure video only plays once and doesn't loop automatically
+//     $video.attr('loop', false);
+//     // $video.attr('autoplay', false); // Remove autoplay, we'll control it manually
+
+//     // Check if video is already ended (in case it loaded quickly)
+//     if ($video[0].readyState >= 3) {
+//         if ($video[0].ended) {
+//             console.log('Video already ended');
+//             startAnimation();
+//         }
+//     }
+
+//     // Scroll event to trigger video play when element is visible
+//     $(window).on('scroll', playVideoWhenVisible);
+    
+//     // Also check on page load
+//     playVideoWhenVisible();
+
+//     // Fallback: if video doesn't trigger ended event, start animation after reasonable time
+//     setTimeout(function() {
+//         if (!$videoContainer.hasClass('video-ended') && !animationStarted) {
+//             console.log('Fallback triggered - starting animation');
+//             $video[0].pause();
+//             startAnimation();
+//         }
+//     }, 10000); // 10 second fallback
+// });
 
 // Galerija - pokretanje i zaustavljanje videa
 function playGalleryVideo(button) {
