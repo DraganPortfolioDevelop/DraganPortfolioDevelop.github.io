@@ -1297,11 +1297,7 @@ nav ul .text img {
   transition: transform 0.5s ease;
 } */
 
-
-/* =====================================
-   SALON LA FOLIE - PREMIUM GALLERY
-===================================== */
-
+/* Desktop Grid Layout */
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -1311,15 +1307,18 @@ nav ul .text img {
   margin: 0 auto;
 }
 
+/* GALLERY CARD */
+
 .gallery-item {
   position: relative;
   display: flex;
   flex-direction: column;
-  border-radius: 8px;
   overflow: hidden;
-  background: #fff;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-radius: 8px;
+  background: var(--lavender_blush);
+  box-shadow: 0 4px 15px rgba(133, 88, 111, 0.12);
+  transition: transform 0.35s ease,
+              box-shadow 0.35s ease;
 }
 
 /* IMAGE */
@@ -1332,27 +1331,34 @@ nav ul .text img {
   transition: transform 0.6s ease;
 }
 
-/* VIDEO LINK */
+/* VIDEO BUTTON */
 
 .gallery-video-link {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 9px;
+
   padding: 13px 10px;
-  background: #fff;
-  color: #333;
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.4px;
+
+  background: var(--amour);
+  color: var(--cosmic);
+
+  font-family: var(--common-font);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+
   text-decoration: none;
-  border-top: 1px solid #eee;
-  transition: all 0.3s ease;
+  border-top: 1px solid rgba(133, 88, 111, 0.12);
+
+  transition: background 0.3s ease,
+              color 0.3s ease;
 }
 
 .gallery-video-link i {
-  font-size: 17px;
-  color: #BD081C;
+  font-size: 18px;
+  color: var(--cosmic);
   transition: transform 0.3s ease;
 }
 
