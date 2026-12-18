@@ -267,10 +267,9 @@ function playGalleryVideo(button) {
 
   if (!currentVideo) return;
 
-  // Zaustavi sve druge galerijske videe
+  // Zaustavi sve druge videe
   document.querySelectorAll('.gallery-item').forEach(item => {
     const video = item.querySelector('.gallery-video');
-
     if (video && video !== currentVideo) {
       video.pause();
       video.currentTime = 0;
@@ -278,29 +277,25 @@ function playGalleryVideo(button) {
     }
   });
 
-  // Prikaži trenutni video
+  // Prikaži video
   currentItem.classList.add('is-playing');
 
-  // Sačekaj da browser primeni CSS (display: block) pre play()
   requestAnimationFrame(() => {
-    // Ako video još nije učitan, učitaj ga
     if (currentVideo.readyState === 0) {
       currentVideo.load();
     }
 
     const playPromise = currentVideo.play();
-
     if (playPromise !== undefined) {
       playPromise.catch((error) => {
         console.error('Video play error:', error);
-        // Ako reprodukcija ne uspe, vrati fotografiju
         currentItem.classList.remove('is-playing');
       });
     }
   });
 }
 
-// Kada se video završi, vrati fotografiju
+// Vrati fotografiju kada se video završi
 document.querySelectorAll('.gallery-video').forEach(video => {
   video.addEventListener('ended', function () {
     this.pause();
@@ -308,7 +303,6 @@ document.querySelectorAll('.gallery-video').forEach(video => {
     this.closest('.gallery-item').classList.remove('is-playing');
   });
 
-  // Ako video baci grešku, vrati fotografiju
   video.addEventListener('error', function () {
     console.error('Video error:', this.error);
     this.closest('.gallery-item').classList.remove('is-playing');
