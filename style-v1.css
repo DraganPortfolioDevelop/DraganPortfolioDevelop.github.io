@@ -1298,7 +1298,10 @@ nav ul .text img {
 } */
 
 /* Desktop Grid Layout */
-/* Desktop Grid Layout */
+/* =====================================
+   SALON LA FOLIE - LUXURY GALLERY
+===================================== */
+
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -1313,18 +1316,19 @@ nav ul .text img {
   position: relative;
   overflow: hidden;
   border-radius: 9px;
-  background: var(--lavender_blush);
-  box-shadow: 0 4px 15px rgba(133, 88, 111, 0.12);
-  transition: transform 0.35s ease,
-              box-shadow 0.35s ease;
+  background: transparent;
+  box-shadow: 0 5px 18px rgba(133, 88, 111, 0.13);
+  transition: transform .35s ease,
+              box-shadow .35s ease;
 }
 
-/* MEDIA CONTAINER — blago povećana visina (4:5 umesto 1:1) */
+/* MEDIA — kvadrat (možete promeniti u 4 / 5 ako želite manje isecanja videa) */
 .gallery-media {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
+  border-radius: 9px;
   background: var(--amour);
 }
 
@@ -1336,8 +1340,7 @@ nav ul .text img {
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.6s ease,
-              opacity 0.35s ease;
+  transition: transform .6s ease;
 }
 
 /* VIDEO */
@@ -1351,87 +1354,57 @@ nav ul .text img {
   background: #000;
 }
 
-/* DUGME ISPOD SLIKE */
+/* PLAY OVERLAY */
 .gallery-play {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
 
   width: 100%;
-  padding: 12px 10px;
+  height: 100%;
 
+  padding: 0;
   border: none;
   cursor: pointer;
+  border-radius: 9px;
 
-  background: var(--lavender_blush);
-  color: var(--cosmic);
-
-  font-family: var(--common-font);
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-
-  transition: background 0.3s ease,
-              color 0.3s ease,
-              opacity 0.3s ease;
+  background: linear-gradient(
+    0deg,
+    rgba(133, 88, 111, .18),
+    transparent 55%
+  );
 }
 
-/* PLAY CIRCLE */
+/* PLAY BUTTON */
 .play-circle {
-  width: 34px;
-  height: 34px;
+  width: 62px;
+  height: 62px;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
-  border: 1px solid rgba(133, 88, 111, 0.35);
+  border: 1px solid rgba(255,255,255,.85);
   border-radius: 50%;
 
-  background: rgba(248, 232, 238, 0.92);
+  background: rgba(249,245,246,.92);
   color: var(--cosmic);
 
-  font-size: 13px;
+  font-size: 20px;
 
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 5px 20px rgba(0,0,0,.15);
 
-  transition: transform 0.3s ease,
-              background 0.3s ease;
-}
-
-/* PLAY LABEL */
-.play-label {
-  font-family: var(--common-font);
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  color: var(--cosmic);
-}
-
-/* DESKTOP HOVER */
-@media (hover: hover) and (pointer: fine) {
-  .gallery-item:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 28px rgba(133, 88, 111, 0.20);
-  }
-
-  .gallery-item:hover .gallery-image {
-    transform: scale(1.06);
-  }
-
-  .gallery-play:hover {
-    background: var(--chantilly);
-  }
-
-  .gallery-play:hover .play-circle {
-    transform: scale(1.12);
-    background: var(--chantilly);
-  }
+  transition: transform .35s ease,
+              background .35s ease;
 }
 
 /* PLAYING STATE */
-.gallery-item.is-playing .gallery-image {
+.gallery-item.is-playing .gallery-image,
+.gallery-item.is-playing .gallery-play {
   display: none;
 }
 
@@ -1439,24 +1412,35 @@ nav ul .text img {
   display: block;
 }
 
-/* Dugme čuva prostor u layout-u, ali je potpuno nevidljivo */
-.gallery-item.is-playing .gallery-play {
-  visibility: hidden;
-  opacity: 0;
-  pointer-events: none;
-  background: transparent;
+/* HOVER */
+@media (hover: hover) and (pointer: fine) {
+  .gallery-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(133, 88, 111, .22);
+  }
+
+  .gallery-item:hover .gallery-image {
+    transform: scale(1.05);
+  }
+
+  .gallery-item:hover .play-circle {
+    transform: scale(1.12);
+    background: var(--chantilly);
+  }
 }
 
-/* Sakrij i unutrašnje elemente dugmeta (sigurnost) */
-.gallery-item.is-playing .gallery-play .play-circle,
-.gallery-item.is-playing .gallery-play .play-label {
-  opacity: 0;
+/* VIDEO CONTROLS ACCENT */
+.gallery-video::-webkit-media-controls-panel {
+  background-image: linear-gradient(
+    transparent,
+    rgba(133, 88, 111, .65)
+  );
 }
 
 /* ACCESSIBILITY */
 .gallery-play:focus-visible {
   outline: 3px solid var(--chantilly);
-  outline-offset: -3px;
+  outline-offset: -5px;
 }
 
 /* TABLET */
@@ -1467,13 +1451,10 @@ nav ul .text img {
     padding: 1rem;
   }
 
-  .gallery-play {
-    padding: 10px 6px;
-    font-size: 12px;
-  }
-
-  .play-label {
-    font-size: 12px;
+  .play-circle {
+    width: 52px;
+    height: 52px;
+    font-size: 17px;
   }
 }
 
@@ -1484,24 +1465,25 @@ nav ul .text img {
     padding: 10px;
   }
 
-  .gallery-item {
-    border-radius: 6px;
-  }
-
+  .gallery-item,
+  .gallery-media,
   .gallery-play {
-    font-size: 11px;
-    gap: 6px;
-    padding: 9px 4px;
+    border-radius: 7px;
   }
 
   .play-circle {
-    width: 28px;
-    height: 28px;
-    font-size: 11px;
+    width: 44px;
+    height: 44px;
+    font-size: 15px;
   }
+}
 
-  .play-label {
-    font-size: 11px;
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+  .gallery-item,
+  .gallery-image,
+  .play-circle {
+    transition: none;
   }
 }
 
