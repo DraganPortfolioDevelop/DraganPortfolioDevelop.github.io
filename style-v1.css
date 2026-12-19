@@ -1143,7 +1143,7 @@ nav ul .text img {
   }
 
   .video-container.video-ended .video-overlay {
-    background: rgba(20, 12, 18, 0.7);   /* jači overlay na malom ekranu */
+    background: var(--cosmic);   /* jači overlay na malom ekranu */
   }
 
   .services .content .text p {
