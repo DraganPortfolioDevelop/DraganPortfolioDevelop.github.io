@@ -1009,11 +1009,10 @@ nav ul .text img {
 }
 
 /* Overlay preko videa — tamnija pozadina za kontrast */
-/* Overlay preko videa — tamnija pozadina za kontrast */
 .video-container.video-ended .video-overlay {
   opacity: 1;
   transform: translateX(0);
-  background: rgba(20, 12, 18, 0.55);   /* tamna poluprovidna pozadina */
+  background: var(--cosmic); 
   backdrop-filter: blur(3px);            /* blagi blur za elegantniji izgled */
 }
 
