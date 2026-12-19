@@ -1446,6 +1446,25 @@ nav ul .text img {
               background .35s ease;
 }
 
+/* =====================================
+   ONEMOGUĆI DOWNLOAD U VIDEO PLEJERU
+===================================== */
+
+/* Sakrij dugme "više opcija" (tri tačke) u WebKit/Chromium */
+video::-webkit-media-controls-overflow-button {
+  display: none !important;
+}
+
+/* Spreči da se kontrolna traka širi kad se sakrije overflow */
+video::-webkit-media-controls-enclosure {
+  overflow: hidden !important;
+}
+
+/* Sakrij download ikonu ako se pojavi na kontrolnoj traci */
+video::-internal-media-controls-download-button {
+  display: none !important;
+}
+
 /* PLAYING STATE */
 .gallery-item.is-playing .gallery-image,
 .gallery-item.is-playing .gallery-play {
