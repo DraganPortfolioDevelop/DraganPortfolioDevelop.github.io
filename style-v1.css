@@ -1009,11 +1009,12 @@ nav ul .text img {
 }
 
 /* Overlay preko videa — tamnija pozadina za kontrast */
+/* Overlay preko videa — tamnija pozadina za kontrast */
 .video-container.video-ended .video-overlay {
   opacity: 1;
   transform: translateX(0);
-  background: rgba(20, 12, 18, 0.55);   /* tamna poluprovidna pozadina (blizu --cosmic) */
-  backdrop-filter: blur(3px);
+  background: rgba(20, 12, 18, 0.55);   /* tamna poluprovidna pozadina */
+  backdrop-filter: blur(3px);            /* blagi blur za elegantniji izgled */
 }
 
 .text-container {
@@ -1022,15 +1023,15 @@ nav ul .text img {
   width: 100%;
 }
 
-/* NASLOV — svetli tekst, chantilly akcent */
+/* NASLOV — zlatni akcent, svetli tekst */
 .main-text {
   font-size: 38px;
   font-weight: 700;
-  color: var(--lavender_blush);
+  color: #f8e8ee;                        /* svetlo krem / lavender_blush */
   margin-bottom: 25px;
   text-shadow:
     0 2px 8px rgba(0, 0, 0, 0.6),
-    0 0 20px rgba(248, 232, 238, 0.3);
+    0 0 20px rgba(248, 232, 238, 0.3);   /* blagi glow */
   letter-spacing: 2px;
   opacity: 0;
   transform: translateY(20px);
@@ -1042,13 +1043,13 @@ nav ul .text img {
   transform: translateY(0);
 }
 
-/* Zlatna linija ispod naslova — chantilly akcent */
+/* Zlatna linija ispod naslova — elegantan akcent */
 .main-text::after {
   content: '';
   display: block;
   width: 60px;
   height: 2px;
-  background: var(--chantilly);
+  background: var(--chantilly, #e8c4d0);
   margin: 12px auto 0;
   border-radius: 2px;
 }
@@ -1073,7 +1074,7 @@ nav ul .text img {
 .typing-text {
   font-size: 22px;
   font-weight: 600;
-  color: var(--lavender_blush);
+  color: #f8e8ee;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -1083,10 +1084,10 @@ nav ul .text img {
 
 .typing-line {
   line-height: 1.5;
-  color: var(--lavender_blush);
+  color: #f8e8ee;                        /* svetlo krem */
   font-size: 22px;
   font-weight: 600;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);  /* senka za kontrast */
   opacity: 0;
   transform: translateY(10px);
   animation: lineFadeIn 0.5s ease forwards;
@@ -1143,7 +1144,7 @@ nav ul .text img {
   }
 
   .video-container.video-ended .video-overlay {
-    background: rgba(20, 12, 18, 0.7);
+    background: rgba(20, 12, 18, 0.7);   /* jači overlay na malom ekranu */
   }
 
   .services .content .text p {
