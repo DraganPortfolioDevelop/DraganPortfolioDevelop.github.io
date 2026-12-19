@@ -318,6 +318,14 @@ function updateNavVisibility() {
   });
 }
 
+// =====================================
+// ONEMOGUĆI DESNI KLIK NA VIDEO (sprečava "Save video as...")
+// =====================================
+
+document.querySelectorAll('.gallery-video').forEach(video => {
+  video.addEventListener('contextmenu', e => e.preventDefault());
+});
+
 document.querySelectorAll('.gallery-grid').forEach(grid => {
   grid.addEventListener('scroll', updateNavVisibility);
 });
