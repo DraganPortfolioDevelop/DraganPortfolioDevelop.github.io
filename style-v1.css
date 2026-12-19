@@ -1008,9 +1008,12 @@ nav ul .text img {
   transform: translateX(100%);
 }
 
+/* Overlay preko videa — tamnija pozadina za kontrast */
 .video-container.video-ended .video-overlay {
   opacity: 1;
   transform: translateX(0);
+  background: rgba(20, 12, 18, 0.55);   /* tamna poluprovidna pozadina (blizu --cosmic) */
+  backdrop-filter: blur(3px);
 }
 
 .text-container {
@@ -1019,13 +1022,16 @@ nav ul .text img {
   width: 100%;
 }
 
-/* NASLOV — iznad svega */
+/* NASLOV — svetli tekst, chantilly akcent */
 .main-text {
-  font-size: 36px;
-  font-weight: bold;
-  color: #6d466b;
+  font-size: 38px;
+  font-weight: 700;
+  color: var(--lavender_blush);
   margin-bottom: 25px;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  text-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.6),
+    0 0 20px rgba(248, 232, 238, 0.3);
+  letter-spacing: 2px;
   opacity: 0;
   transform: translateY(20px);
   transition: all 0.8s ease 0.3s;
@@ -1034,6 +1040,17 @@ nav ul .text img {
 .video-container.video-ended .main-text {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Zlatna linija ispod naslova — chantilly akcent */
+.main-text::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 2px;
+  background: var(--chantilly);
+  margin: 12px auto 0;
+  border-radius: 2px;
 }
 
 /* KONTEJNER ZA LINIJE */
@@ -1056,19 +1073,20 @@ nav ul .text img {
 .typing-text {
   font-size: 22px;
   font-weight: 600;
-  color: #85586F;
+  color: var(--lavender_blush);
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
   text-align: center;
 }
 
 .typing-line {
-  line-height: 1.4;
-  color: #85586F;
+  line-height: 1.5;
+  color: var(--lavender_blush);
   font-size: 22px;
   font-weight: 600;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
   opacity: 0;
   transform: translateY(10px);
   animation: lineFadeIn 0.5s ease forwards;
@@ -1087,7 +1105,7 @@ nav ul .text img {
   }
 }
 
-/* Uklonjen blink cursor — nema više kucanja */
+/* Uklonjen blink cursor */
 .typing-text::after {
   display: none;
 }
@@ -1122,6 +1140,10 @@ nav ul .text img {
   .typing-text,
   .typing-line {
     font-size: 16px;
+  }
+
+  .video-container.video-ended .video-overlay {
+    background: rgba(20, 12, 18, 0.7);
   }
 
   .services .content .text p {
