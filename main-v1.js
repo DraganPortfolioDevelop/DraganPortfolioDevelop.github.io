@@ -224,13 +224,18 @@ $(document).ready(function () {
   }, 10000);
 });
 
+// =====================================
+// GALERIJA — pokretanje i zaustavljanje videa
+// =====================================
 
-// Galerija - pokretanje i zaustavljanje videa
 function playGalleryVideo(button) {
   const currentItem = button.closest('.gallery-item');
   const currentVideo = currentItem.querySelector('.gallery-video');
 
   if (!currentVideo) return;
+
+  // Osiguraj da je video mute po defaultu
+  currentVideo.muted = true;
 
   // Zaustavi sve druge videe
   document.querySelectorAll('.gallery-item').forEach(item => {
@@ -274,7 +279,10 @@ document.querySelectorAll('.gallery-video').forEach(video => {
   });
 });
 
-// Strelice za navigaciju na desktopu
+// =====================================
+// STRELICE ZA NAVIGACIJU NA DESKTOPU
+// =====================================
+
 function scrollGallery(button, direction) {
   const wrapper = button.closest('.gallery-slider-wrapper');
   const grid = wrapper.querySelector('.gallery-grid');
@@ -315,52 +323,142 @@ document.querySelectorAll('.gallery-grid').forEach(grid => {
 });
 
 updateNavVisibility();
+// // Galerija - pokretanje i zaustavljanje videa
+// function playGalleryVideo(button) {
+//   const currentItem = button.closest('.gallery-item');
+//   const currentVideo = currentItem.querySelector('.gallery-video');
 
-// Play video (ako već nije u drugom JS fajlu)
-function playGalleryVideo(button) {
-  const currentItem = button.closest('.gallery-item');
-  const currentVideo = currentItem.querySelector('.gallery-video');
+//   if (!currentVideo) return;
 
-  if (!currentVideo) return;
+//   // Zaustavi sve druge videe
+//   document.querySelectorAll('.gallery-item').forEach(item => {
+//     const video = item.querySelector('.gallery-video');
+//     if (video && video !== currentVideo) {
+//       video.pause();
+//       video.currentTime = 0;
+//       item.classList.remove('is-playing');
+//     }
+//   });
 
-  document.querySelectorAll('.gallery-item').forEach(item => {
-    const video = item.querySelector('.gallery-video');
-    if (video && video !== currentVideo) {
-      video.pause();
-      video.currentTime = 0;
-      item.classList.remove('is-playing');
-    }
-  });
+//   // Prikaži video
+//   currentItem.classList.add('is-playing');
 
-  currentItem.classList.add('is-playing');
+//   requestAnimationFrame(() => {
+//     if (currentVideo.readyState === 0) {
+//       currentVideo.load();
+//     }
 
-  requestAnimationFrame(() => {
-    if (currentVideo.readyState === 0) {
-      currentVideo.load();
-    }
+//     const playPromise = currentVideo.play();
+//     if (playPromise !== undefined) {
+//       playPromise.catch((error) => {
+//         console.error('Video play error:', error);
+//         currentItem.classList.remove('is-playing');
+//       });
+//     }
+//   });
+// }
 
-    const playPromise = currentVideo.play();
-    if (playPromise !== undefined) {
-      playPromise.catch((error) => {
-        console.error('Video play error:', error);
-        currentItem.classList.remove('is-playing');
-      });
-    }
-  });
-}
+// // Vrati fotografiju kada se video završi
+// document.querySelectorAll('.gallery-video').forEach(video => {
+//   video.addEventListener('ended', function () {
+//     this.pause();
+//     this.currentTime = 0;
+//     this.closest('.gallery-item').classList.remove('is-playing');
+//   });
 
-document.querySelectorAll('.gallery-video').forEach(video => {
-  video.addEventListener('ended', function () {
-    this.pause();
-    this.currentTime = 0;
-    this.closest('.gallery-item').classList.remove('is-playing');
-  });
+//   video.addEventListener('error', function () {
+//     console.error('Video error:', this.error);
+//     this.closest('.gallery-item').classList.remove('is-playing');
+//   });
+// });
 
-  video.addEventListener('error', function () {
-    console.error('Video error:', this.error);
-    this.closest('.gallery-item').classList.remove('is-playing');
-  });
-});
+// // Strelice za navigaciju na desktopu
+// function scrollGallery(button, direction) {
+//   const wrapper = button.closest('.gallery-slider-wrapper');
+//   const grid = wrapper.querySelector('.gallery-grid');
+//   const item = grid.querySelector('.gallery-item');
+
+//   if (!item) return;
+
+//   const gridStyle = getComputedStyle(grid);
+//   const gap = parseFloat(gridStyle.gap) || 0;
+//   const itemWidth = item.offsetWidth + gap;
+
+//   grid.scrollBy({
+//     left: direction * itemWidth,
+//     behavior: 'smooth'
+//   });
+// }
+
+// function updateNavVisibility() {
+//   document.querySelectorAll('.gallery-slider-wrapper').forEach(wrapper => {
+//     const grid = wrapper.querySelector('.gallery-grid');
+//     const prev = wrapper.querySelector('.gallery-nav-prev');
+//     const next = wrapper.querySelector('.gallery-nav-next');
+
+//     if (!grid || !prev || !next) return;
+
+//     const atStart = grid.scrollLeft <= 0;
+//     const atEnd = grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 1;
+
+//     prev.style.opacity = atStart ? '0.3' : '1';
+//     prev.style.pointerEvents = atStart ? 'none' : 'auto';
+//     next.style.opacity = atEnd ? '0.3' : '1';
+//     next.style.pointerEvents = atEnd ? 'none' : 'auto';
+//   });
+// }
+
+// document.querySelectorAll('.gallery-grid').forEach(grid => {
+//   grid.addEventListener('scroll', updateNavVisibility);
+// });
+
+// updateNavVisibility();
+
+// // Play video (ako već nije u drugom JS fajlu)
+// function playGalleryVideo(button) {
+//   const currentItem = button.closest('.gallery-item');
+//   const currentVideo = currentItem.querySelector('.gallery-video');
+
+//   if (!currentVideo) return;
+
+//   document.querySelectorAll('.gallery-item').forEach(item => {
+//     const video = item.querySelector('.gallery-video');
+//     if (video && video !== currentVideo) {
+//       video.pause();
+//       video.currentTime = 0;
+//       item.classList.remove('is-playing');
+//     }
+//   });
+
+//   currentItem.classList.add('is-playing');
+
+//   requestAnimationFrame(() => {
+//     if (currentVideo.readyState === 0) {
+//       currentVideo.load();
+//     }
+
+//     const playPromise = currentVideo.play();
+//     if (playPromise !== undefined) {
+//       playPromise.catch((error) => {
+//         console.error('Video play error:', error);
+//         currentItem.classList.remove('is-playing');
+//       });
+//     }
+//   });
+// }
+
+// document.querySelectorAll('.gallery-video').forEach(video => {
+//   video.addEventListener('ended', function () {
+//     this.pause();
+//     this.currentTime = 0;
+//     this.closest('.gallery-item').classList.remove('is-playing');
+//   });
+
+//   video.addEventListener('error', function () {
+//     console.error('Video error:', this.error);
+//     this.closest('.gallery-item').classList.remove('is-playing');
+//   });
+// });
 
 
 // ------------------ Pick up from Instagram top 6 posts for gallery
