@@ -9,33 +9,74 @@ $(document).ready(function(){
 })
 
 // ------------------ Background video
-$(document).ready(function() {
-  const $video = $('#bg-video');
-  if ($video.length) {
-      const videoEl = $video[0];
-      videoEl.play();
-  }
 
-  const videoEl = $video[0]; // Get the native DOM element
-  
-  // Ensure video plays only once (remove loop if exists)
-  $video.removeAttr('loop');
-  
-  // Pause video when it ends
-  $video.on('ended', function() {
-    videoEl.pause();
-  });
-  
-  // Try autoplay first
-  videoEl.play().catch(function(error) {
-    console.log('Autoplay blocked, will play on first interaction');
-    
-    // Fallback: Play on first click/touch (only once)
-    $(document).one('click touchstart', function() {
-      videoEl.play();
-    });
-  });
+// ------------------ Background Video
+$(document).ready(function () {
+
+    const videoEl = document.getElementById('bg-video');
+
+    if (!videoEl) return;
+
+    // Video je spreman za prikaz
+    function showVideo() {
+        videoEl.classList.add('is-ready');
+    }
+
+    // Čekamo da video može da počne reprodukciju
+    videoEl.addEventListener('canplay', function () {
+        showVideo();
+    }, { once: true });
+
+    // Ako je video već spreman
+    if (videoEl.readyState >= 3) {
+        showVideo();
+    }
+
+    // Pokretanje videa
+    videoEl.muted = true;
+
+    const playPromise = videoEl.play();
+
+    if (playPromise !== undefined) {
+        playPromise.catch(function (error) {
+            console.log('Video autoplay blocked:', error);
+
+            // Pokušaj ponovnog pokretanja na prvu interakciju
+            $(document).one('click touchstart', function () {
+                videoEl.play().catch(function () {});
+            });
+        });
+    }
+
 });
+
+// $(document).ready(function() {
+//   const $video = $('#bg-video');
+//   if ($video.length) {
+//       const videoEl = $video[0];
+//       videoEl.play();
+//   }
+
+//   const videoEl = $video[0]; // Get the native DOM element
+  
+//   // Ensure video plays only once (remove loop if exists)
+//   $video.removeAttr('loop');
+  
+//   // Pause video when it ends
+//   $video.on('ended', function() {
+//     videoEl.pause();
+//   });
+  
+//   // Try autoplay first
+//   videoEl.play().catch(function(error) {
+//     console.log('Autoplay blocked, will play on first interaction');
+    
+//     // Fallback: Play on first click/touch (only once)
+//     $(document).one('click touchstart', function() {
+//       videoEl.play();
+//     });
+//   });
+// });
 
 // ------------------ Arrow scroll the page back to the top
 $(document).ready(function() {
