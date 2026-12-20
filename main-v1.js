@@ -9,47 +9,44 @@ $(document).ready(function(){
 })
 
 // ------------------ Background video
-
-// ------------------ Background Video
 $(document).ready(function () {
 
     const videoEl = document.getElementById('bg-video');
 
     if (!videoEl) return;
 
-    // Video je spreman za prikaz
-    function showVideo() {
-        videoEl.classList.add('is-ready');
-    }
+    videoEl.muted = true;
+    videoEl.loop = false;
 
-    // Čekamo da video može da počne reprodukciju
-    videoEl.addEventListener('canplay', function () {
-        showVideo();
+    // Prikaži video čim reprodukcija počne
+    videoEl.addEventListener('playing', function () {
+        videoEl.classList.add('is-ready');
     }, { once: true });
 
-    // Ako je video već spreman
-    if (videoEl.readyState >= 3) {
-        showVideo();
-    }
-
-    // Pokretanje videa
-    videoEl.muted = true;
-
+    // Pokreni video
     const playPromise = videoEl.play();
 
     if (playPromise !== undefined) {
-        playPromise.catch(function (error) {
-            console.log('Video autoplay blocked:', error);
 
-            // Pokušaj ponovnog pokretanja na prvu interakciju
+        playPromise.catch(function (error) {
+
+            console.log('Autoplay blocked:', error);
+
+            // Pokušaj pokretanja nakon prve interakcije
             $(document).one('click touchstart', function () {
                 videoEl.play().catch(function () {});
             });
+
         });
+
     }
 
-});
+    // Video se zaustavlja na kraju
+    videoEl.addEventListener('ended', function () {
+        videoEl.pause();
+    });
 
+});
 // $(document).ready(function() {
 //   const $video = $('#bg-video');
 //   if ($video.length) {
