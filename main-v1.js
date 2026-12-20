@@ -8,7 +8,7 @@ $(document).ready(function(){
   })
 })
 
-// ------------------ Background video
+// ------------------ Background Video
 $(document).ready(function () {
 
     const videoEl = document.getElementById('bg-video');
@@ -17,36 +17,31 @@ $(document).ready(function () {
 
     videoEl.muted = true;
     videoEl.loop = false;
+    videoEl.playsInline = true;
 
-    // Prikaži video čim reprodukcija počne
+    // Show video when playback actually starts
     videoEl.addEventListener('playing', function () {
         videoEl.classList.add('is-ready');
     }, { once: true });
 
-    // Pokreni video
-    const playPromise = videoEl.play();
+    // Start playback
+    videoEl.play().catch(function (error) {
 
-    if (playPromise !== undefined) {
+        console.log('Autoplay blocked:', error);
 
-        playPromise.catch(function (error) {
-
-            console.log('Autoplay blocked:', error);
-
-            // Pokušaj pokretanja nakon prve interakcije
-            $(document).one('click touchstart', function () {
-                videoEl.play().catch(function () {});
-            });
-
+        $(document).one('click touchstart', function () {
+            videoEl.play().catch(function () {});
         });
 
-    }
+    });
 
-    // Video se zaustavlja na kraju
+    // Stop at the end - do not replay
     videoEl.addEventListener('ended', function () {
         videoEl.pause();
     });
 
 });
+
 // $(document).ready(function() {
 //   const $video = $('#bg-video');
 //   if ($video.length) {
