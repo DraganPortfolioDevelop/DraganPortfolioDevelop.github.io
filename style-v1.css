@@ -287,36 +287,59 @@ nav ul .text img {
   color: var(--amour);
   overflow: hidden;
 } */
+
 .hero-section {
-  height: 100vh;
-  min-height: 700px;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--amour);
-  overflow: hidden;
+    height: 100vh;
+    min-height: 700px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--amour);
+    overflow: hidden;
+    isolation: isolate;
+    background-color: #1c1917;
 }
 
 #bg-video {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover; /* Keeps video covering the section */
-  z-index: -1;
-  /* Remove transform to avoid positioning issues after pause */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+#bg-video.is-ready {
+    opacity: 1;
 }
 
 .hero-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(135deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.3) 100%);
-  z-index: 1;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background: linear-gradient(
+        135deg,
+        rgba(0,0,0,0.6) 0%,
+        rgba(0,0,0,0.3) 100%
+    );
+
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Hero content stays above video and overlay */
+.hero-section > *:not(#bg-video):not(.hero-overlay) {
+    position: relative;
+    z-index: 2;
 }
 
 /* CTA Container */
