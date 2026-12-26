@@ -1,0 +1,268 @@
+/* SALON LA FOLIE - COOKIE CONSENT */
+
+#slf-cookie-banner,
+#slf-cookie-settings,
+#slf-cookie-reopen {
+  font-family: var(--main-font, 'Cormorant Garamond', serif);
+  box-sizing: border-box;
+}
+
+#slf-cookie-banner *,
+#slf-cookie-settings *,
+#slf-cookie-reopen * {
+  box-sizing: border-box;
+}
+
+#slf-cookie-banner {
+  position: fixed;
+  z-index: 99999;
+  left: 24px;
+  bottom: 24px;
+  width: min(440px, calc(100% - 32px));
+  background: var(--lavender_blush, #F9F5F6);
+  color: var(--cosmic, #85586F);
+  border: 1px solid var(--chantilly, #F2BED1);
+  border-radius: 15px;
+  box-shadow: 0 12px 45px rgba(70, 35, 52, 0.18);
+  padding: 25px;
+  animation: slf-cookie-appear 0.35s ease;
+}
+
+.slf-cookie-content {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.slf-cookie-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.slf-cookie-brand {
+  font-family: var(--common-font, 'Poiret One', sans-serif);
+  font-size: 23px;
+  letter-spacing: 1px;
+  font-weight: bold;
+}
+
+.slf-cookie-decoration {
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.slf-cookie-content h2 {
+  font-family: var(--main-font, 'Cormorant Garamond', serif);
+  font-size: 27px;
+  font-weight: 500;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.slf-cookie-content p,
+.slf-settings-panel p {
+  font-size: 16px;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.slf-cookie-categories {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  background: var(--amour, #F8E8EE);
+  border-radius: 10px;
+}
+
+.slf-cookie-category {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.slf-cookie-category strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.slf-cookie-category small {
+  display: block;
+  font-size: 13px;
+  margin-top: 3px;
+}
+
+.slf-cookie-always,
+.slf-cookie-optional {
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.slf-cookie-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.slf-cookie-actions button,
+.slf-settings-actions button {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 7px;
+  padding: 10px 15px;
+  font-family: inherit;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.slf-cookie-primary {
+  background: var(--cosmic, #85586F);
+  color: white;
+  border: 1px solid var(--cosmic, #85586F);
+}
+
+.slf-cookie-primary:hover {
+  background: #70475D;
+}
+
+.slf-cookie-secondary {
+  background: transparent;
+  color: var(--cosmic, #85586F);
+  border: 1px solid var(--cosmic, #85586F);
+}
+
+.slf-cookie-secondary:hover {
+  background: var(--amour, #F8E8EE);
+}
+
+.slf-cookie-settings {
+  background: transparent;
+  color: var(--cosmic, #85586F);
+  border: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.slf-cookie-footer {
+  text-align: center;
+  font-family: var(--common-font, 'Poiret One', sans-serif);
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  padding-top: 5px;
+}
+
+#slf-cookie-settings {
+  position: fixed;
+  z-index: 100000;
+  inset: 0;
+  background: rgba(40, 25, 33, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+#slf-cookie-settings[hidden],
+#slf-cookie-banner[hidden],
+#slf-cookie-reopen[hidden] {
+  display: none !important;
+}
+
+.slf-settings-panel {
+  width: min(420px, 100%);
+  background: var(--lavender_blush, #F9F5F6);
+  color: var(--cosmic, #85586F);
+  padding: 27px;
+  border: 1px solid var(--chantilly, #F2BED1);
+  border-radius: 14px;
+  box-shadow: 0 12px 45px rgba(0, 0, 0, 0.2);
+}
+
+.slf-settings-panel h3 {
+  font-size: 25px;
+  font-weight: 500;
+  margin: 0 0 12px;
+}
+
+.slf-cookie-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 22px 0;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.slf-cookie-toggle input {
+  width: 19px;
+  height: 19px;
+  accent-color: var(--cosmic, #85586F);
+}
+
+.slf-settings-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+#slf-cookie-reopen {
+  position: fixed;
+  z-index: 99998;
+  left: 18px;
+  bottom: 18px;
+  background: var(--cosmic, #85586F);
+  color: white;
+  border: 1px solid var(--chantilly, #F2BED1);
+  border-radius: 25px;
+  padding: 11px 19px;
+  font-family: var(--common-font, 'Poiret One', sans-serif);
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(70, 35, 52, 0.2);
+}
+
+@keyframes slf-cookie-appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  #slf-cookie-banner {
+    left: 10px;
+    bottom: 10px;
+    width: calc(100% - 20px);
+    padding: 19px;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .slf-cookie-content h2 {
+    font-size: 24px;
+  }
+
+  .slf-cookie-content p {
+    font-size: 15px;
+  }
+
+  #slf-cookie-reopen {
+    left: 12px;
+    bottom: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #slf-cookie-banner {
+    animation: none;
+  }
+}
